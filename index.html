@@ -10,305 +10,529 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <!-- html2pdf for downloading PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container header-container">
-            <a href="#" class="logo">
-                <i class="fa-solid fa-file-signature"></i> Resume Builder
+    
+    <!-- ================= LANDING PAGE ================= -->
+    <div id="app-landing">
+        <!-- Header -->
+        <header class="header">
+            <div class="container header-container">
+                <a href="#" class="logo" onclick="window.location.reload()">
+                    <i class="fa-solid fa-file-signature"></i> Resume Builder
+                </a>
+                <nav class="navbar">
+                    <ul class="nav-links">
+                        <li><a href="#resume" class="nav-builder-link">Resume</a></li>
+                        <li><a href="#cv" class="nav-builder-link">CV</a></li>
+                        <li><a href="#cover-letter" class="nav-builder-link">Cover Letter</a></li>
+                        <li><a href="#templates">Examples</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <a href="#" class="btn btn-outline" id="loginBtn">Log In</a>
+                    <a href="#" class="btn btn-primary" id="signupBtn">Sign Up</a>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">The Best Resume Builder Online.</h1>
+                    <p class="hero-subtitle">Create a professional resume in minutes. Choose from our selection of expert-designed templates, add pre-written recruiter-approved phrases, and land your dream job faster.</p>
+                    <div class="hero-cta">
+                        <button class="btn btn-primary btn-large nav-builder-link">Build My Resume</button>
+                        <span class="hero-trust"><i class="fa-solid fa-check-circle"></i> No credit card required</span>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <div class="floating-resume">
+                        <div class="resume-header">
+                            <div class="resume-avatar"></div>
+                            <div class="resume-title-lines">
+                                <div class="line l-1"></div>
+                                <div class="line l-2"></div>
+                            </div>
+                        </div>
+                        <div class="resume-body">
+                            <div class="resume-column-left">
+                                <div class="line-group">
+                                    <div class="line l-3"></div>
+                                    <div class="line l-4"></div>
+                                    <div class="line l-4"></div>
+                                </div>
+                                <div class="line-group mt">
+                                    <div class="line l-3"></div>
+                                    <div class="line l-5"></div>
+                                    <div class="line l-5"></div>
+                                    <div class="line l-5"></div>
+                                </div>
+                            </div>
+                            <div class="resume-column-right">
+                                <div class="line-group">
+                                    <div class="line l-6"></div>
+                                    <div class="line l-7"></div>
+                                    <div class="line l-7"></div>
+                                    <div class="line l-7"></div>
+                                    <div class="line l-7"></div>
+                                </div>
+                                <div class="line-group mt">
+                                    <div class="line l-6"></div>
+                                    <div class="line l-7"></div>
+                                    <div class="line l-7"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="decorative-blob"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logo Cloud -->
+        <section class="trust-logos">
+            <div class="container text-center">
+                <p>Our resumes have helped people get hired at</p>
+                <div class="logo-grid">
+                    <div class="brand-logo"><i class="fa-brands fa-amazon"></i></div>
+                    <div class="brand-logo"><i class="fa-brands fa-google"></i></div>
+                    <div class="brand-logo"><i class="fa-brands fa-microsoft"></i></div>
+                    <div class="brand-logo"><i class="fa-brands fa-apple"></i></div>
+                    <div class="brand-logo"><i class="fa-brands fa-meta"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works" id="how-it-works">
+            <div class="container">
+                <h2 class="section-title text-center">How to build a resume with our builder</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                        <h3>1. Pick a template</h3>
+                        <p>Choose from dozens of professional, ATS-friendly templates designed by career experts.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+                        <h3>2. Customize your content</h3>
+                        <p>Use our pre-written bullet points and expert suggestions to write your experience.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon"><i class="fa-solid fa-download"></i></div>
+                        <h3>3. Download and apply</h3>
+                        <p>Export your resume in PDF format and start applying to jobs instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container features-container">
+                <div class="features-image">
+                    <div class="feature-mockup">
+                        <div class="mockup-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="editor-sidebar">
+                                <div class="sidebar-item active"></div>
+                                <div class="sidebar-item"></div>
+                                <div class="sidebar-item"></div>
+                                <div class="sidebar-item"></div>
+                            </div>
+                            <div class="editor-main">
+                                <div class="editor-title"></div>
+                                <div class="editor-field"></div>
+                                <div class="editor-field"></div>
+                                <div class="editor-textarea"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="features-content">
+                    <h2 class="section-title">Why use Resume Builder?</h2>
+                    <ul class="feature-list">
+                        <li>
+                            <div class="feature-list-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <div class="feature-list-text">
+                                <h4>Easy & Fast</h4>
+                                <p>Generate your resume in a matter of minutes with our intuitive wizard interface.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-list-icon"><i class="fa-solid fa-check-double"></i></div>
+                            <div class="feature-list-text">
+                                <h4>ATS-Friendly Designs</h4>
+                                <p>Our templates are tested to easily pass through Applicant Tracking Systems, ensuring your resume gets seen.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-list-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                            <div class="feature-list-text">
+                                <h4>High Quality PDF</h4>
+                                <p>Download crisp, perfectly formatted PDF documents ready to be printed or emailed.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section class="templates" id="templates">
+            <div class="container">
+                <h2 class="section-title text-center">Job-winning resume templates</h2>
+                <p class="section-subtitle text-center">Select a template to start building your professional resume right now.</p>
+                <div class="templates-grid">
+                    <!-- Template 1 -->
+                    <div class="template-card">
+                        <div class="template-preview tpl-1">
+                            <div class="tpl-header center"></div>
+                            <div class="tpl-body">
+                                <div class="tpl-line full"></div>
+                                <div class="tpl-line full"></div>
+                                <div class="tpl-line partial"></div>
+                            </div>
+                            <div class="template-overlay">
+                                <button class="btn btn-primary nav-builder-link" data-template="tpl-professional">Use Professional</button>
+                            </div>
+                        </div>
+                        <div class="template-info">
+                            <h4>Professional</h4>
+                            <p>Clean and traditional</p>
+                        </div>
+                    </div>
+                    <!-- Template 2 -->
+                    <div class="template-card">
+                        <div class="template-preview tpl-2">
+                            <div class="tpl-sidebar"></div>
+                            <div class="tpl-main">
+                                <div class="tpl-header left"></div>
+                                <div class="tpl-line full"></div>
+                                <div class="tpl-line partial"></div>
+                            </div>
+                            <div class="template-overlay">
+                                <button class="btn btn-primary nav-builder-link" data-template="tpl-modern">Use Modern</button>
+                            </div>
+                        </div>
+                        <div class="template-info">
+                            <h4>Modern</h4>
+                            <p>Structured and stand-out</p>
+                        </div>
+                    </div>
+                    <!-- Template 3 -->
+                    <div class="template-card">
+                        <div class="template-preview tpl-3">
+                            <div class="tpl-header bold"></div>
+                            <div class="tpl-columns">
+                                <div class="tpl-col"></div>
+                                <div class="tpl-col"></div>
+                            </div>
+                            <div class="template-overlay">
+                                <button class="btn btn-primary nav-builder-link" data-template="tpl-creative">Use Creative</button>
+                            </div>
+                        </div>
+                        <div class="template-info">
+                            <h4>Creative</h4>
+                            <p>For design-focused roles</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-5">
+                    <button class="btn btn-outline btn-large nav-builder-link">View All Templates in Builder</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="bottom-cta">
+            <div class="container text-center">
+                <h2>Ready to jump-start your career?</h2>
+                <p>Join millions of job seekers and build your resume today.</p>
+                <button class="btn btn-primary btn-large nav-builder-link">Build My Resume Now</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col brand-col">
+                        <a href="#" class="logo footer-logo">
+                            <i class="fa-solid fa-file-signature"></i> Resume Builder
+                        </a>
+                        <p>Empowering job seekers to land their dream jobs with confidence.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resume</h4>
+                        <ul>
+                            <li><a href="#" class="nav-builder-link">Resume Builder</a></li>
+                            <li><a href="#" class="nav-builder-link">Resume Templates</a></li>
+                            <li><a href="#" class="nav-builder-link">Resume Formats</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Cover Letter</h4>
+                        <ul>
+                            <li><a href="#" class="nav-builder-link">Cover Letter Builder</a></li>
+                            <li><a href="#" class="nav-builder-link">Cover Letter Templates</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact Support</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Resume Builder. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- ================= END LANDING PAGE ================= -->
+
+    <!-- ================= BUILDER SPA ================= -->
+    <div id="app-builder" style="display: none;" class="builder-body">
+        <!-- Top Nav -->
+        <header class="builder-header">
+            <a href="#" class="logo" id="backToHomeBtn">
+                <i class="fa-solid fa-arrow-left"></i> Home
             </a>
-            <nav class="navbar">
-                <ul class="nav-links">
-                    <li><a href="#resume">Resume</a></li>
-                    <li><a href="#cv">CV</a></li>
-                    <li><a href="#cover-letter">Cover Letter</a></li>
-                    <li><a href="#examples">Examples</a></li>
-                </ul>
-            </nav>
             <div class="header-actions">
-                <a href="#" class="btn btn-outline" id="loginBtn">Log In</a>
-                <a href="#" class="btn btn-primary" id="signupBtn">Sign Up</a>
+                <button class="btn btn-outline" id="saveBtn" onclick="alert('Resume saved to local storage!')"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                <button class="btn btn-primary" id="downloadBtn"><i class="fa-solid fa-download"></i> Download PDF</button>
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
-    </header>
+        </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">The Best Resume Builder Online.</h1>
-                <p class="hero-subtitle">Create a professional resume in minutes. Choose from our selection of expert-designed templates, add pre-written recruiter-approved phrases, and land your dream job faster.</p>
-                <div class="hero-cta">
-                    <a href="#templates" class="btn btn-primary btn-large">Build My Resume</a>
-                    <span class="hero-trust"><i class="fa-solid fa-check-circle"></i> No credit card required</span>
-                </div>
-            </div>
-            <div class="hero-image-wrapper">
-                <div class="floating-resume">
-                    <div class="resume-header">
-                        <div class="resume-avatar"></div>
-                        <div class="resume-title-lines">
-                            <div class="line l-1"></div>
-                            <div class="line l-2"></div>
-                        </div>
-                    </div>
-                    <div class="resume-body">
-                        <div class="resume-column-left">
-                            <div class="line-group">
-                                <div class="line l-3"></div>
-                                <div class="line l-4"></div>
-                                <div class="line l-4"></div>
-                            </div>
-                            <div class="line-group mt">
-                                <div class="line l-3"></div>
-                                <div class="line l-5"></div>
-                                <div class="line l-5"></div>
-                                <div class="line l-5"></div>
-                            </div>
-                        </div>
-                        <div class="resume-column-right">
-                            <div class="line-group">
-                                <div class="line l-6"></div>
-                                <div class="line l-7"></div>
-                                <div class="line l-7"></div>
-                                <div class="line l-7"></div>
-                                <div class="line l-7"></div>
-                            </div>
-                            <div class="line-group mt">
-                                <div class="line l-6"></div>
-                                <div class="line l-7"></div>
-                                <div class="line l-7"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="decorative-blob"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Logo Cloud -->
-    <section class="trust-logos">
-        <div class="container text-center">
-            <p>Our resumes have helped people get hired at</p>
-            <div class="logo-grid">
-                <div class="brand-logo"><i class="fa-brands fa-amazon"></i></div>
-                <div class="brand-logo"><i class="fa-brands fa-google"></i></div>
-                <div class="brand-logo"><i class="fa-brands fa-microsoft"></i></div>
-                <div class="brand-logo"><i class="fa-brands fa-apple"></i></div>
-                <div class="brand-logo"><i class="fa-brands fa-meta"></i></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works Section -->
-    <section class="how-it-works" id="how-it-works">
-        <div class="container">
-            <h2 class="section-title text-center">How to build a resume with our builder</h2>
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-icon"><i class="fa-solid fa-file-invoice"></i></div>
-                    <h3>1. Pick a template</h3>
-                    <p>Choose from dozens of professional, ATS-friendly templates designed by career experts.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-icon"><i class="fa-solid fa-pen-to-square"></i></div>
-                    <h3>2. Customize your content</h3>
-                    <p>Use our pre-written bullet points and expert suggestions to write your experience.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-icon"><i class="fa-solid fa-download"></i></div>
-                    <h3>3. Download and apply</h3>
-                    <p>Export your resume in PDF, Word, or TXT format and start applying to jobs instantly.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features">
-        <div class="container features-container">
-            <div class="features-image">
-                <div class="feature-mockup">
-                    <div class="mockup-header">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                    </div>
-                    <div class="mockup-body">
-                        <div class="editor-sidebar">
-                            <div class="sidebar-item active"></div>
-                            <div class="sidebar-item"></div>
-                            <div class="sidebar-item"></div>
-                            <div class="sidebar-item"></div>
-                        </div>
-                        <div class="editor-main">
-                            <div class="editor-title"></div>
-                            <div class="editor-field"></div>
-                            <div class="editor-field"></div>
-                            <div class="editor-textarea"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="features-content">
-                <h2 class="section-title">Why use Resume Builder?</h2>
-                <ul class="feature-list">
-                    <li>
-                        <div class="feature-list-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                        <div class="feature-list-text">
-                            <h4>AI-Powered Content</h4>
-                            <p>Stuck on what to write? Our AI suggests industry-specific bullet points tailored to your role.</p>
-                        </div>
+        <div class="builder-container">
+            <!-- Sidebar Steps -->
+            <aside class="builder-sidebar">
+                <ul class="steps-list">
+                    <li class="step-item active" data-step="1">
+                        <span class="step-icon">1</span> Contact
                     </li>
-                    <li>
-                        <div class="feature-list-icon"><i class="fa-solid fa-check-double"></i></div>
-                        <div class="feature-list-text">
-                            <h4>ATS-Friendly Designs</h4>
-                            <p>Our templates are tested to easily pass through Applicant Tracking Systems, ensuring your resume gets seen.</p>
-                        </div>
+                    <li class="step-item" data-step="2">
+                        <span class="step-icon">2</span> Summary
                     </li>
-                    <li>
-                        <div class="feature-list-icon"><i class="fa-solid fa-spell-check"></i></div>
-                        <div class="feature-list-text">
-                            <h4>Built-in Spell Checker</h4>
-                            <p>Eliminate typos and grammatical errors with our comprehensive built-in proofreading tool.</p>
-                        </div>
+                    <li class="step-item" data-step="3">
+                        <span class="step-icon">3</span> Experience
+                    </li>
+                    <li class="step-item" data-step="4">
+                        <span class="step-icon">4</span> Education
+                    </li>
+                    <li class="step-item" data-step="5">
+                        <span class="step-icon">5</span> Skills
                     </li>
                 </ul>
-            </div>
-        </div>
-    </section>
+            </aside>
 
-    <!-- Templates Section -->
-    <section class="templates" id="templates">
-        <div class="container">
-            <h2 class="section-title text-center">Job-winning resume templates</h2>
-            <p class="section-subtitle text-center">Select a template to start building your professional resume right now.</p>
-            <div class="templates-grid">
-                <!-- Template 1 -->
-                <div class="template-card">
-                    <div class="template-preview tpl-1">
-                        <!-- CSS drawn template preview -->
-                        <div class="tpl-header center"></div>
-                        <div class="tpl-body">
-                            <div class="tpl-line full"></div>
-                            <div class="tpl-line full"></div>
-                            <div class="tpl-line partial"></div>
+            <!-- Form Editor Area -->
+            <main class="builder-editor">
+                <!-- Step 1: Contact -->
+                <div class="editor-step active" id="step1">
+                    <h2>Contact Information</h2>
+                    <p class="subtitle">How can employers reach you?</p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="firstName" placeholder="e.g. John" data-preview="preview-name-first">
                         </div>
-                        <div class="template-overlay">
-                            <button class="btn btn-primary">Use Template</button>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="lastName" placeholder="e.g. Doe" data-preview="preview-name-last">
                         </div>
-                    </div>
-                    <div class="template-info">
-                        <h4>Professional</h4>
-                        <p>Clean and traditional</p>
+                        <div class="form-group">
+                            <label>Profession / Job Title</label>
+                            <input type="text" id="jobTitle" placeholder="e.g. Software Engineer" data-preview="preview-title">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="contactEmail" placeholder="e.g. john@example.com" data-preview="preview-email">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" id="contactPhone" placeholder="e.g. (555) 123-4567" data-preview="preview-phone">
+                        </div>
+                        <div class="form-group">
+                            <label>City & State</label>
+                            <input type="text" id="contactLocation" placeholder="e.g. New York, NY" data-preview="preview-location">
+                        </div>
                     </div>
                 </div>
-                <!-- Template 2 -->
-                <div class="template-card">
-                    <div class="template-preview tpl-2">
-                        <div class="tpl-sidebar"></div>
-                        <div class="tpl-main">
-                            <div class="tpl-header left"></div>
-                            <div class="tpl-line full"></div>
-                            <div class="tpl-line partial"></div>
-                        </div>
-                        <div class="template-overlay">
-                            <button class="btn btn-primary">Use Template</button>
-                        </div>
-                    </div>
-                    <div class="template-info">
-                        <h4>Modern</h4>
-                        <p>Creative and stand-out</p>
-                    </div>
-                </div>
-                <!-- Template 3 -->
-                <div class="template-card">
-                    <div class="template-preview tpl-3">
-                        <div class="tpl-header bold"></div>
-                        <div class="tpl-columns">
-                            <div class="tpl-col"></div>
-                            <div class="tpl-col"></div>
-                        </div>
-                        <div class="template-overlay">
-                            <button class="btn btn-primary">Use Template</button>
-                        </div>
-                    </div>
-                    <div class="template-info">
-                        <h4>Executive</h4>
-                        <p>For senior level roles</p>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center mt-5">
-                <a href="#" class="btn btn-outline btn-large">View All Templates</a>
-            </div>
-        </div>
-    </section>
 
-    <!-- CTA Section -->
-    <section class="bottom-cta">
-        <div class="container text-center">
-            <h2>Ready to jump-start your career?</h2>
-            <p>Join millions of job seekers and build your resume today.</p>
-            <a href="#templates" class="btn btn-primary btn-large">Build My Resume Now</a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col brand-col">
-                    <a href="#" class="logo footer-logo">
-                        <i class="fa-solid fa-file-signature"></i> Resume Builder
-                    </a>
-                    <p>Empowering job seekers to land their dream jobs with confidence.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <!-- Step 2: Summary -->
+                <div class="editor-step" id="step2">
+                    <h2>Professional Summary</h2>
+                    <p class="subtitle">Write a short pitch about yourself.</p>
+                    <div class="form-group">
+                        <label>Summary</label>
+                        <textarea id="summaryText" rows="6" placeholder="A highly motivated and detail-oriented professional..." data-preview="preview-summary"></textarea>
                     </div>
                 </div>
-                <div class="footer-col">
-                    <h4>Resume</h4>
-                    <ul>
-                        <li><a href="#">Resume Builder</a></li>
-                        <li><a href="#">Resume Templates</a></li>
-                        <li><a href="#">Resume Formats</a></li>
-                        <li><a href="#">How to Write a Resume</a></li>
-                    </ul>
+
+                <!-- Step 3: Experience -->
+                <div class="editor-step" id="step3">
+                    <h2>Work Experience</h2>
+                    <p class="subtitle">List your most relevant jobs.</p>
+                    
+                    <div id="experienceList">
+                        <!-- Dynamic Experience Forms -->
+                        <div class="dynamic-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" class="exp-title" placeholder="e.g. Frontend Developer" oninput="updateExperience()">
+                                </div>
+                                <div class="form-group">
+                                    <label>Company</label>
+                                    <input type="text" class="exp-company" placeholder="e.g. Tech Corp" oninput="updateExperience()">
+                                </div>
+                                <div class="form-group">
+                                    <label>Start Date</label>
+                                    <input type="text" class="exp-start" placeholder="e.g. Jan 2020" oninput="updateExperience()">
+                                </div>
+                                <div class="form-group">
+                                    <label>End Date</label>
+                                    <input type="text" class="exp-end" placeholder="e.g. Present" oninput="updateExperience()">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="exp-desc" rows="3" placeholder="Describe your responsibilities and achievements..." oninput="updateExperience()"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline mt-2" id="addExperienceBtn">+ Add Another Position</button>
                 </div>
-                <div class="footer-col">
-                    <h4>Cover Letter</h4>
-                    <ul>
-                        <li><a href="#">Cover Letter Builder</a></li>
-                        <li><a href="#">Cover Letter Templates</a></li>
-                        <li><a href="#">Cover Letter Examples</a></li>
-                        <li><a href="#">How to Write a Cover Letter</a></li>
-                    </ul>
+
+                <!-- Step 4: Education -->
+                <div class="editor-step" id="step4">
+                    <h2>Education</h2>
+                    <p class="subtitle">Where did you go to school?</p>
+                    
+                    <div id="educationList">
+                        <div class="dynamic-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Degree</label>
+                                    <input type="text" class="edu-degree" placeholder="e.g. BS Computer Science" oninput="updateEducation()">
+                                </div>
+                                <div class="form-group">
+                                    <label>School</label>
+                                    <input type="text" class="edu-school" placeholder="e.g. State University" oninput="updateEducation()">
+                                </div>
+                                <div class="form-group">
+                                    <label>Graduation Year</label>
+                                    <input type="text" class="edu-year" placeholder="e.g. 2019" oninput="updateEducation()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline mt-2" id="addEducationBtn">+ Add Another Degree</button>
                 </div>
-                <div class="footer-col">
-                    <h4>Support</h4>
-                    <ul>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Contact Support</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                    </ul>
+
+                <!-- Step 5: Skills -->
+                <div class="editor-step" id="step5">
+                    <h2>Skills</h2>
+                    <p class="subtitle">What are your top skills? (Comma separated)</p>
+                    <div class="form-group">
+                        <label>Skills List</label>
+                        <textarea id="skillsText" rows="4" placeholder="e.g. JavaScript, HTML, CSS, React, Node.js" oninput="updateSkills()"></textarea>
+                    </div>
                 </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Resume Builder. All rights reserved.</p>
-            </div>
+
+                <!-- Navigation Buttons -->
+                <div class="step-nav-buttons">
+                    <button class="btn btn-outline" id="prevStepBtn" style="display: none;">Back</button>
+                    <button class="btn btn-primary" id="nextStepBtn">Next: Summary</button>
+                </div>
+            </main>
+
+            <!-- Live Preview Area -->
+            <aside class="builder-preview">
+                <div class="preview-toolbar">
+                    <span>Live Preview</span>
+                    <select id="templateSelector">
+                        <option value="tpl-modern">Modern Template</option>
+                        <option value="tpl-professional">Professional Template</option>
+                        <option value="tpl-creative">Creative Template</option>
+                        <option value="tpl-executive">Executive Template</option>
+                    </select>
+                </div>
+                
+                <div class="preview-scroll-area">
+                    <!-- The actual paper/PDF content -->
+                    <div id="resumeDocument" class="resume-paper tpl-modern">
+                        <!-- Dynamic Header -->
+                        <div class="r-header">
+                            <h1 class="r-name"><span id="preview-name-first">John</span> <span id="preview-name-last">Doe</span></h1>
+                            <h3 class="r-title" id="preview-title">Software Engineer</h3>
+                            <div class="r-contact">
+                                <span><i class="fa-solid fa-envelope"></i> <span id="preview-email">john@example.com</span></span>
+                                <span><i class="fa-solid fa-phone"></i> <span id="preview-phone">(555) 123-4567</span></span>
+                                <span><i class="fa-solid fa-location-dot"></i> <span id="preview-location">New York, NY</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="r-body">
+                            <!-- Summary -->
+                            <div class="r-section">
+                                <h2 class="r-heading">Professional Summary</h2>
+                                <p class="r-text" id="preview-summary">A highly motivated and detail-oriented professional with a passion for building scalable web applications.</p>
+                            </div>
+                            
+                            <!-- Experience -->
+                            <div class="r-section">
+                                <h2 class="r-heading">Work Experience</h2>
+                                <div id="preview-experience-container">
+                                    <!-- Dynamic items here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Education -->
+                            <div class="r-section">
+                                <h2 class="r-heading">Education</h2>
+                                <div id="preview-education-container">
+                                    <!-- Dynamic items here -->
+                                </div>
+                            </div>
+
+                            <!-- Skills -->
+                            <div class="r-section">
+                                <h2 class="r-heading">Skills</h2>
+                                <div class="r-skills" id="preview-skills-container">
+                                    <!-- Dynamic items here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
         </div>
-    </footer>
+    </div>
+    <!-- ================= END BUILDER SPA ================= -->
 
     <!-- Auth Modals -->
     <div class="modal-overlay" id="authModal">
